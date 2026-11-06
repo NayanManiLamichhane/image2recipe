@@ -24,7 +24,7 @@ load_dotenv()
 
 def load_model():
     return tf.keras.models.load_model(
-        'food101_model_patched.keras',
+        'models/food101_model_patched.keras',
         compile=False
     )
 

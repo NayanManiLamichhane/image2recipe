@@ -10,7 +10,7 @@ model=models.load_model(
     compile=False
 )
 
-with open("class_names.json","r") as file:
+with open("models/class_names.json","r") as file:
     class_names=json.load(file)
 
 print("Model loaded Successfully!")

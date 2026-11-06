@@ -3,3 +3,4 @@
 venv/
 __pycache__/
 food101_model.keras
+*.pyc

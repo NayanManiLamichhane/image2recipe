@@ -103,9 +103,6 @@ The application uses a TensorFlow/Keras image classification model trained on th
 
 Food predictions may be incorrect, and generated recipes are suggestions. The application does not verify ingredients or allergens directly from the image.
 
-## 📄 License
-
-Choose a license for your project before distributing it publicly.
 
 ---
 
