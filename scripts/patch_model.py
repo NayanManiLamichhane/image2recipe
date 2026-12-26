@@ -4,7 +4,7 @@ import zipfile
 import os
 
 source_model = "food101_model.keras"
-patched_model = "food101_model_patched.keras"
+patched_model = "models/food101_model_patched.keras"
 
 if not os.path.exists(source_model):
     raise FileNotFoundError(

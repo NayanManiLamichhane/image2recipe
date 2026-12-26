@@ -6,7 +6,7 @@ from tensorflow import keras
 from keras import models
 
 model=models.load_model(
-    'food101_model_patched.keras',
+    'models/food101_model_patched.keras',
     compile=False
 )
 

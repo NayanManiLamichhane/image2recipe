@@ -30,7 +30,7 @@ def load_model():
 
 @st.cache_data
 def load_classes():
-    with open("class_names.json", "r", encoding="utf-8") as file:
+    with open("models/class_names.json", "r", encoding="utf-8") as file:
         classes = json.load(file)
 
     return classes
