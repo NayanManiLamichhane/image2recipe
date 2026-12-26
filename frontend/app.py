@@ -1,13 +1,8 @@
-
-import streamlit as st
 import os
-import json
-import numpy as np
-import tensorflow as tf
-
+import requests
+import streamlit as st
 from PIL import Image
-from dotenv import load_dotenv
-from groq import Groq
+from io import BytesIO
 
 
 
