@@ -172,6 +172,12 @@ async def generate(
     try:
         image_data = await file.read()
 
+        if len(image_data) > 10 * 1024 * 1024:
+            raise HTTPException(
+                status_code=400,
+                detail="Image size must be below 10 MB."
+        )
+
         image = Image.open(BytesIO(image_data)).convert("RGB")
 
     except Exception:

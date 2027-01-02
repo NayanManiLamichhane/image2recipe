@@ -5,42 +5,29 @@ import streamlit as st
 from PIL import Image
 from io import BytesIO
 
-
 # PAGE CONFIGURATION
-
 st.set_page_config(
     page_title="Snap2Recipe AI",
     page_icon="🍳",
     layout="centered"
 )
 
-
 # BACKEND CONFIGURATION
-
 API_URL = os.getenv(
     "API_URL",
     "http://127.0.0.1:8000"
 )
 
-
 # USER INTERFACE
-
 st.title("🍳 Snap2Recipe AI")
-
-st.write(
-    "Turn a food photo into a delicious recipe."
-)
-
+st.write("Turn a food photo into a delicious recipe.")
 st.divider()
 
-
 # IMAGE UPLOAD
-
 uploaded_image = st.file_uploader(
     "Upload a photo of your food",
     type=["jpg", "jpeg", "png"]
 )
-
 
 if uploaded_image:
 
@@ -61,9 +48,7 @@ if uploaded_image:
         st.error("Invalid image file.")
         st.stop()
 
-
     # GENERATE RECIPE BUTTON
-
     if st.button(
         "✨ Generate My Recipe",
         type="primary",
@@ -71,7 +56,6 @@ if uploaded_image:
     ):
 
         try:
-
             with st.spinner(
                 "Identifying food and generating your recipe..."
             ):
@@ -89,14 +73,10 @@ if uploaded_image:
                 )
 
                 response.raise_for_status()
-
                 result = response.json()
 
-
             # DISPLAY TOP 3 PREDICTIONS
-
             st.divider()
-
             st.subheader("Top 3 Predictions")
 
             predictions = result["predictions"]
@@ -119,9 +99,7 @@ if uploaded_image:
                     min(max(confidence, 0.0), 1.0)
                 )
 
-
             # DISPLAY GENERATED RECIPE
-
             predicted_food = result["predicted_food"]
 
             food_title = (
@@ -131,18 +109,12 @@ if uploaded_image:
             )
 
             st.divider()
-
-            st.subheader(
-                f"Recipe for {food_title}"
-            )
+            st.subheader(f"Recipe for {food_title}")
 
             recipe = result["recipe"]
-
             st.markdown(recipe)
 
-
             # DOWNLOAD RECIPE
-
             st.download_button(
                 label="📥 Download Recipe",
                 data=recipe,
@@ -151,33 +123,22 @@ if uploaded_image:
                 width="stretch"
             )
 
-
         except requests.exceptions.Timeout:
-
-            st.error(
-                "The request timed out. "
-                "Please try again."
-            )
+            st.error("The request timed out. Please try again.")
 
         except requests.exceptions.ConnectionError:
-
             st.error(
                 "Cannot connect to the backend. "
                 "Please check whether the API is running."
             )
 
         except requests.exceptions.HTTPError as error:
-
             try:
-                detail = response.json().get(
-                    "detail",
-                    str(error)
-                )
+                detail = response.json().get("detail", str(error))
             except Exception:
                 detail = str(error)
 
             st.error(f"Backend error: {detail}")
 
         except Exception as error:
-
             st.error(f"Something went wrong: {error}")
